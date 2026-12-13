@@ -1,0 +1,12 @@
+# MacBook Pro M4 (Apple Silicon, MPS): the machine used for everything,
+# including all 20 training runs. Float32: float16 autocast on
+# MPS was tested and is stable but not faster, so `amp` is off.
+# Each split part is cached in RAM and augmented on the GPU (data.cache in
+# base.yaml), so no DataLoader workers are used for training.
+# Long runs: keep the Mac awake and plugged in:
+#   caffeinate -dims python scripts/run_grid.py --machine mac
+device: mps
+data:
+  num_workers: 0
+train:
+  amp: false

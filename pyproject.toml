@@ -1,0 +1,6 @@
+# Only tool settings live here; dependencies are in requirements.txt.
+[tool.pytest.ini_options]
+# Lets tests import the project as `from src.utils import ...` from the repo root.
+pythonpath = ["."]
+testpaths = ["tests"]
+markers = ["slow: trains a tiny model on the CPU (a few seconds); skip with -m 'not slow'"]

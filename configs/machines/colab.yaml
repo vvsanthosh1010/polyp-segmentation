@@ -1,0 +1,7 @@
+# Google Colab T4: runs/ lives on Google Drive so it survives disconnects;
+# data/processed is copied to the local disk first (see README.md).
+device: cuda
+paths:
+  runs: /content/drive/MyDrive/polyp-segmentation/runs
+data:
+  num_workers: 2

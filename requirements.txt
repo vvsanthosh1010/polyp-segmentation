@@ -1,0 +1,24 @@
+# Python 3.12. Exact pins so every machine trains with the same code.
+# Setup instructions: README.md.
+
+# Deep learning
+torch==2.14.1
+torchvision==0.29.1
+segmentation-models-pytorch==0.6.0
+timm==1.0.32
+
+# Arrays, images, metrics
+numpy==2.5.5
+scipy==1.18.1
+opencv-python-headless==5.1.0.95
+pillow==13.0.0
+imagehash==4.3.2
+
+# Tables, configs, figures
+pandas==3.1.2
+pyyaml==6.0.4
+matplotlib==3.11.2
+tqdm==4.70.1
+
+# Tests
+pytest==9.2.0

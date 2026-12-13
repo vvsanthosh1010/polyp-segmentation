@@ -1,0 +1,4 @@
+# fourier: plain + Fourier amplitude mixing across sources.
+augment:
+  fourier:
+    enabled: true

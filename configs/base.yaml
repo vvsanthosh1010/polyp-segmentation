@@ -1,0 +1,69 @@
+# Base config: every key a run can use must exist here (merging is strict).
+# Write floats like 1.0e-4: PyYAML reads 1e-4 as a string.
+
+split: pranet          # pranet | loco_C1 ... loco_C6 (the grid uses configs/grid.yaml)
+setup: plain           # set from configs/setups/{setup}.yaml
+seed: 0
+machine: null          # set from configs/machines/{machine}.yaml
+device: auto           # auto (cuda > mps > cpu) | cuda | mps | cpu
+deterministic: false   # true = deterministic kernels (slower)
+
+paths:                 # relative paths are resolved against the repo root
+  data_raw: data/raw
+  data_processed: data/processed
+  splits: splits
+  runs: runs
+  predictions: predictions
+  results: results
+
+data:
+  image_size: 352
+  num_workers: 4        # DataLoader workers; unused when cache is true
+  cache: true           # read each split part into RAM (uint8), augment batches on the device
+  val_fraction: 0.1
+
+model:
+  encoder: resnet34
+  encoder_weights: imagenet
+  decoder_dropout: 0.2   # Dropout2d inside decoder blocks
+
+augment:
+  geometric:             # used by every setup
+    hflip_p: 0.5
+    vflip_p: 0.5
+    rotate_deg: 15       # uniform in [-15, 15]
+    scale: [0.9, 1.1]
+  photometric:           # image only, after geometric (src/data/photometric.py)
+    enabled: false
+    jitter_p: 0.8
+    brightness: 0.25     # factor uniform in [0.75, 1.25]
+    contrast: 0.25
+    saturation: 0.25
+    hue: 0.04            # hue shift uniform in [-0.04, 0.04] of the colour wheel
+    gamma_p: 0.5
+    gamma: [0.7, 1.5]    # log-uniform
+    specular_p: 0.3
+    specular_count: [1, 4]
+    specular_radius: [2.0, 8.0]   # pixels at 352 x 352
+    blur_p: 0.2
+    blur_kernel: 5
+    blur_sigma: [0.1, 1.2]
+    noise_p: 0.2
+    noise_std: [0.0, 0.03]        # on the [0, 1] scale
+  fourier:
+    enabled: false
+    prob: 0.5
+    beta: 0.05           # window side = 2 * floor(beta * min(H, W))
+
+train:
+  batch_size: 16
+  max_epochs: 30         # validation Dice plateaus by epoch ~16
+  lr: 1.0e-4
+  weight_decay: 1.0e-4
+  warmup_epochs: 1
+  patience: 10           # early stopping on validation Dice
+  amp: true              # float16 autocast + GradScaler on CUDA
+  amp_mps: false         # also on MPS (needs amp: true); tested, not faster, so off
+  bce_weight: 1.0
+  dice_weight: 1.0
+  wandb: false

@@ -1,0 +1,5 @@
+# photometric (control): plain + colour jitter, gamma, specular highlights, blur, noise.
+# Parameter values live in base.yaml (augment.photometric); this file only switches it on.
+augment:
+  photometric:
+    enabled: true

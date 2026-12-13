@@ -1,0 +1,5 @@
+# A Slurm GPU cluster node (used with scripts/slurm/train_array.sbatch).
+# Untested: adjust the worker count and paths to your cluster.
+device: cuda
+data:
+  num_workers: 8

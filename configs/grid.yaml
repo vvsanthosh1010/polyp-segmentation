@@ -1,0 +1,17 @@
+# The training grid: read by scripts/run_grid.py,
+# scripts/run_inference.py and scripts/benchmark.py via src/utils/grid.py.
+# 20 runs, all trained on one MacBook (MPS):
+#   seed 0 of every split x setup (4 x 3 = 12), plus seeds 1-2 of `plain` on
+#   every split (4 x 2 = 8), so only `plain` has a (3-member) ensemble.
+# Changing this file changes the experiment.
+
+setups: [plain, photometric, fourier]
+
+seeds:                 # setup -> seeds, trained on every split
+  plain: [0, 1, 2]
+  photometric: [0]
+  fourier: [0]
+
+blocks:                # launch order: within a block, all seed-0 runs, then the extra seeds
+  - [pranet, loco_C3, loco_C1]   # pranet + the two core LOCO folds (C3 similar, C1 different)
+  - [loco_C6]                    # third LOCO fold, last

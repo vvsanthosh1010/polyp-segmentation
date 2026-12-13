@@ -1,0 +1,41 @@
+# Data, checkpoints, predictions and third-party code (never committed)
+/data/
+/runs/
+/predictions/
+/third_party/
+/logs/
+*.pt
+*.pth
+*.ckpt
+*.npz
+*.zip
+
+# Generated image sheets (they contain dataset images)
+reports/overlays/
+reports/duplicates/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+*.egg-info/
+.ruff_cache/
+
+# LaTeX build files
+report/*.aux
+report/*.log
+report/*.bbl
+report/*.blg
+report/*.out
+report/*.fdb_latexmk
+report/*.fls
+report/*.synctex.gz
+
+# OS / editors
+.DS_Store
+.Rhistory
+.vscode/
+.idea/

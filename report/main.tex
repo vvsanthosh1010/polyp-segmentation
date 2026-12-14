@@ -16,6 +16,7 @@
 \usepackage{amssymb}
 \usepackage{microtype}
 \usepackage{graphicx}
+\usepackage{float}  % [H]: keeps the appendix floats under their heading
 \graphicspath{{../results/figures/}}
 \newcommand{\tabfile}[1]{\input{../results/tables/#1}}
 
@@ -39,7 +40,7 @@ Center-Robust and Uncertainty-Aware Polyp Segmentation}
 \maketitle
 
 \begin{abstract}
-Polyp segmentation models reach Dice scores near 0.9 on images from the centers they were trained on, but degrade at new centers. We ask whether a model's own uncertainty rises at an unseen center and whether it flags the images on which segmentation fails. We train a U-Net under three augmentation setups (geometric only, strong photometric, Fourier amplitude mixing) on a leave-one-center-out protocol over PolypGen and on the standard PraNet protocol, and compare four uncertainty estimators (single pass, MC dropout, test-time augmentation, deep ensemble), each with and without temperature scaling, against the released PraNet and Polyp-PVT models. Image uncertainty rises where segmentation degrades rather than wherever the center is new, and it ranks failures consistently (Spearman $\rho$ between $-0.52$ and $-0.78$): setting aside the 20\% most uncertain images raises Dice by 0.05--0.11 at the hard centers. However, it misses the most harmful failures: a polyp the model does not respond to at all looks more confident than a typical correct image, so only about half of the failures are flagged. Model-agnostic uncertainty methods improve segmentation more than failure detection, and uncertainty is only informative for models whose probabilities are not saturated (useful for Polyp-PVT, useless for PraNet).
+Polyp segmentation models reach Dice scores near 0.9 on images from the centers they were trained on, but degrade at new centers. We ask whether a model's own uncertainty rises at an unseen center and whether it flags the images on which segmentation fails. We train a U-Net under three augmentation setups (geometric only, strong photometric, Fourier amplitude mixing) on a leave-one-center-out protocol over PolypGen and on the standard PraNet protocol, and compare four uncertainty estimators (single pass, MC dropout, test-time augmentation, deep ensemble), each with and without temperature scaling, against the released PraNet and Polyp-PVT models. Image uncertainty rises where segmentation degrades rather than wherever the center is new, and it ranks failures consistently (Spearman $\rho$ between $-0.52$ and $-0.78$): setting aside the 20\% most uncertain images raises Dice by 0.05--0.11 at the hard centers. However, it misses the most harmful failures: a polyp the model does not respond to at all looks more confident than a typical correct image, so only about half of the failures are flagged. Model-agnostic uncertainty methods improve segmentation more than failure detection, and uncertainty is only informative for models whose probabilities are not saturated (useful for Polyp-PVT, uninformative for PraNet on ColonDB and ETIS).
 \end{abstract}
 
 \section{Introduction}
@@ -102,7 +103,7 @@ If these ideas hold, deferring the most uncertain images should remove most fail
   \item[\textbf{Q3}] Which uncertainty estimator and calibration work best, and does Fourier or photometric augmentation improve robustness over \texttt{plain}? (Section~\ref{sec:q3})
   \item[\textbf{Q4}] How do the released state-of-the-art models compare, in segmentation and in the usefulness of their uncertainty? (Section~\ref{sec:q4})
 \end{itemize}
-Results for every setup, method and variant on every test set, including IoU, HD95 and the number of missed polyps, are in Appendix~\ref{app:full}.
+Results for every setup, method and variant on every test set, including IoU, HD95 and the number of missed polyps, are in \texttt{results/tables/metrics.csv} of our code submission.
 
 \subsection{Q1: Does uncertainty rise at an unseen center?}\label{sec:q1}
 
@@ -155,7 +156,7 @@ Table~\ref{tab:uncertainty_shift} shows that mean image uncertainty rises where 
 
 \tabfile{baselines}
 
-Polyp-PVT segments best and also ranks its failures best (Table~\ref{tab:baselines}; $\rho=-0.79$ and E-AURC 0.017 on ETIS) with a single pass at 44 images/s. PraNet matches our U-Net in Dice on the unseen sets but its uncertainty is uninformative there ($\rho=-0.11$ on ColonDB and $+0.17$ on ETIS): it misses 55 of 380 ColonDB and 47 of 196 ETIS polyps with probabilities near 0 everywhere, so the misses look confident. Uncertainty-based triage therefore depends on the model as much as on the uncertainty method. The released checkpoints were trained on the 77 ClinicDB images we removed as near-duplicates of the test set, which can only favour them on ClinicDB.
+Polyp-PVT segments best and also ranks its failures best (Table~\ref{tab:baselines}; $\rho=-0.79$ and E-AURC 0.017 on ETIS) with a single pass at 44 images/s. PraNet matches our U-Net in Dice on the unseen sets, but on ColonDB and ETIS its uncertainty is uninformative ($\rho=-0.11$ and $+0.17$; it remains useful on CVC-300, $-0.59$, and on the in-distribution sets): it misses 55 of 380 ColonDB and 47 of 196 ETIS polyps with probabilities near 0 everywhere, so the misses look confident. Uncertainty-based triage therefore depends on the model as much as on the uncertainty method. The released checkpoints were trained on the 77 ClinicDB images we removed as near-duplicates of the test set, which can only favour them on ClinicDB.
 
 \section{Conclusion}
 
@@ -170,36 +171,32 @@ Polyp-PVT segments best and also ranks its failures best (Table~\ref{tab:baselin
 
 \clearpage
 \appendix
+\raggedbottom  % no stretched gaps between the appendix floats
 
 \section{Supplementary results}
 
+% The generated tables ask for [t]; inside this group they are placed here ([H]), in order.
+\begingroup
+\let\origtable\table
+\let\endorigtable\endtable
+\renewenvironment{table}[1][]{\origtable[H]}{\endorigtable}
 \tabfile{size_bins_loco}
 \tabfile{size_bins_pranet}
+\endgroup
 
-\begin{figure}[p]
+\begin{figure}[H]
   \centering
-  \includegraphics[width=\linewidth]{risk_coverage_loco_plain_ts.pdf}
+  \includegraphics[width=0.85\linewidth]{risk_coverage_loco_plain_ts.pdf}
   \caption{Risk--coverage on the three LOCO folds (U-Net plain, TS); top primary score, bottom \emph{peak}.}
   \label{fig:rc_loco}
 \end{figure}
 
-\begin{figure}[p]
+\begin{figure}[H]
   \centering
-  \includegraphics[width=\linewidth]{scatter_pranet_plain_ts.pdf}\\[4pt]
-  \includegraphics[width=0.75\linewidth]{scatter_loco_plain_ts.pdf}
+  \includegraphics[width=0.85\linewidth]{scatter_pranet_plain_ts.pdf}\\[4pt]
+  \includegraphics[width=0.62\linewidth]{scatter_loco_plain_ts.pdf}
   \caption{Image uncertainty against Dice (single pass, TS), primary score (top rows) and \emph{peak} (bottom rows). Crosses are empty predictions: with the primary score, missed polyps sit at low uncertainty and Dice 0.}
   \label{fig:scatter}
 \end{figure}
-
-\section{Full per-test-set tables}\label{app:full}
-
-\tabfile{full/pranet_Kvasir}
-\tabfile{full/pranet_ClinicDB}
-\tabfile{full/pranet_ColonDB}
-\tabfile{full/pranet_ETIS}
-\tabfile{full/pranet_CVC300}
-\tabfile{full/loco_C3_C3}
-\tabfile{full/loco_C1_C1}
-\tabfile{full/loco_C6_C6}
 
 \end{document}

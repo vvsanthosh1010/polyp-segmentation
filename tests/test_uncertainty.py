@@ -47,7 +47,7 @@ def test_scale_inverse_within_tolerance(view: str) -> None:
     assert (back - z).abs().mean() < 0.01 * z.abs().max()
 
 
-def test_views_are_the_six_in_claude_md() -> None:
+def test_views_are_the_six_specified() -> None:
     assert TTA_VIEWS == ("identity", "hflip", "vflip", "hvflip", "scale0.75", "scale1.25")
 
 

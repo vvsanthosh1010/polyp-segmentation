@@ -38,7 +38,7 @@ No labels or images from the test center are used at any point.
 - It ranks failures consistently (Spearman ρ between −0.52 and −0.78). Setting aside the 20% most uncertain images raises Dice by 0.05–0.11 at the hard centers.
 - It misses the most harmful failures. A polyp the model does not respond to at all looks *more* confident than a typical correct image, so only about half of the failures are flagged. The `peak` score recovers some of these, but not complete misses.
 - TTA and ensembles improve segmentation more than failure detection. MC dropout matches the single pass at about 20× the cost.
-- Uncertainty is only informative for models whose probabilities are not saturated. It is useful for Polyp-PVT, and uninformative for PraNet on the unseen sets.
+- Uncertainty is only informative for models whose probabilities are not saturated. It is useful for Polyp-PVT, and uninformative for PraNet on ColonDB and ETIS.
 
 All numbers are in [`results/tables/`](results/tables) and all figures in [`results/figures/`](results/figures).
 
@@ -74,6 +74,16 @@ The code picks `cuda`, then `mps`, then `cpu`. Machine profiles live in `configs
 - `explorer.yaml`: a Slurm cluster, untested.
 
 Select a profile with `--machine` or the `POLYP_MACHINE` environment variable.
+
+## Demo
+
+To run the trained model (weights included in `weights/pranet_plain_seed0/`) on four bundled test images:
+
+```bash
+python scripts/demo.py
+```
+
+The script prints the Dice and uncertainty for each image and saves figures to `demo/outputs/`. Details are in [`demo/README.md`](demo/README.md). The demo needs no datasets.
 
 ## Data
 

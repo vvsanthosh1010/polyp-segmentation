@@ -39,3 +39,7 @@ report/*.synctex.gz
 .Rhistory
 .vscode/
 .idea/
+
+# Demo: downloaded weights and generated figures
+/weights/
+/demo/outputs/

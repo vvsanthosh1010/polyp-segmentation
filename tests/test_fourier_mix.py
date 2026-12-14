@@ -21,7 +21,7 @@ def pair(seed: int = 0, size: int = 64) -> tuple[torch.Tensor, torch.Tensor]:
     return x, y
 
 
-def test_window_size_matches_claude_md() -> None:
+def test_window_size_matches_spec() -> None:
     r0, r1, c0, c1 = window_bounds(352, 352, 0.05)
     assert (r1 - r0, c1 - c0) == (34, 34) and (r0, c0) == (176 - 17, 176 - 17)  # side 2*floor(17.6)
 

@@ -178,8 +178,8 @@ def loco_summary(m: pd.DataFrame, folds: list[str], setups: list[str]) -> tuple[
             for lab, (_, r) in zip(label_cols(agg), agg.iterrows(), strict=True)]
     held = ", ".join(f.replace("loco_", "") for f in folds)
     cap = (f"Leave-one-center-out on PolypGen: mean and, small, sample standard deviation over the {len(folds)} folds "
-           f"(held-out centers {held}); each fold is tested on its held-out center only. Per-fold numbers are in "
-           "the full tables (with IoU and HD95). Columns as in the full tables.")
+           f"(held-out centers {held}); each fold is tested on its held-out center only. Per-fold numbers, with "
+           "IoU and HD95, are in \\texttt{results/tables/metrics.csv}.")
     top, names = headers(LOCO, 3)
     tex = latex(["Setup", "Method", ""] + names, rows, cap, "tab:loco_summary", "lll" + "r" * len(LOCO),
                 setup_breaks(agg), top)
@@ -319,7 +319,7 @@ def size_bin_table(sb: pd.DataFrame, cells: list[tuple[str, str, str]], edges: d
            f"{'Temperature-scaled' if variant == 'ts' else 'Raw'} probabilities. Because the edges come from the "
            "training masks, the bins are unbalanced on other test sets; bins with fewer than 10 images are too "
            "small to compare methods. Per-bin AURC with peak scores "
-           "and every method of every setup are in \\texttt{size\\_bins.csv}.")
+           "and every method of every setup are in \\texttt{results/tables/size\\_bins.csv} of our code submission.")
     tex = latex(header, rows, cap, f"tab:{name}", "llr" + "r" * (k1 + k2), breaks, top)
     return pd.DataFrame(records), tex
 
